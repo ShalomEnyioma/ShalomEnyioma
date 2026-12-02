@@ -239,7 +239,7 @@ def main():
     # creator's rule (26 Nov): big clip box top-right. In pip her whole picture moves down (top filled with a
     # blurred stretch of the wall) so her eyes sit just below the box; the box only overlaps her hair.
     shift = 0
-    if a.layout == "pip" and edl.get("clip") and face:
+    if a.layout == "pip" and edl.get("clip") and face and any(p["type"] == "clip" for p in pieces):
         eyes = face.get("y", 900) + 0.42 * face.get("h", 450)
         shift = int(min(420, max(0, 80 + 750 + 140 - eyes))) // 2 * 2
         if shift: print(f"her picture moved down {shift}px so the clip box clears her eyes")
@@ -335,7 +335,7 @@ def main():
          f"[0:a]asplit={nma}" + "".join(f"[ma{i}]" for i in range(nma)) if nma > 1 else "[0:a]anull[ma0]",
          f"[1:v]split={nc}" + "".join(f"[cv{i}]" for i in range(nc)) if nc > 1 else "[1:v]null[cv0]",
          f"[1:a]asplit={nc}" + "".join(f"[ca{i}]" for i in range(nc)) if nc > 1 else "[1:a]anull[ca0]"]
-    if nc == 0: g = g[:2]
+    if nc == 0: g = g[:len(g0) + 2]
     still_in = (2 if has_clip else 1) if still else None
     if still and len(hook) > 1:
         g.append(f"[{still_in}:v]split={len(hook)}" + "".join(f"[st{i}]" for i in range(len(hook))))
