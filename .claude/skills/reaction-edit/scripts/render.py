@@ -242,6 +242,7 @@ def main():
     if a.layout == "pip" and edl.get("clip") and face and any(p["type"] == "clip" for p in pieces):
         eyes = face.get("y", 900) + 0.42 * face.get("h", 450)
         shift = int(min(420, max(0, 80 + 750 + 140 - eyes))) // 2 * 2
+        if shift < 12: shift = 0     # too small to matter, and too thin a band to blur
         if shift: print(f"her picture moved down {shift}px so the clip box clears her eyes")
     y = a.caption_y or max(260, (face.get("head_top") or 600) - 30 + shift)
     ass = os.path.join(W, "captions.ass")
