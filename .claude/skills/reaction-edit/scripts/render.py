@@ -327,7 +327,7 @@ def main():
     mv0 = "[0:v]"
     if shift:
         g0 = [f"[0:v]split=2[sha][shb]", f"[sha]crop=1080:{1920 - shift}:0:0,pad=1080:1920:0:{shift}[shc]",
-              f"[shb]crop=1080:240:0:0,scale=1080:{shift},boxblur=20:2[shd]", "[shc][shd]overlay=0:0[mshift]"]
+              f"[shb]crop=1080:240:0:0,scale=1080:{shift},boxblur=lr={max(1, min(20, shift // 2 - 1))}:lp=2:cr={max(1, min(10, shift // 4 - 1))}:cp=2[shd]", "[shc][shd]overlay=0:0[mshift]"]
         mv0 = "[mshift]"
     else:
         g0 = []
