@@ -47,7 +47,7 @@ def mezzanine(src, dst, preview, denoise=False):
             os.remove(f)
 
 
-def content_crop_y(path):
+def content_crop_y(path, win_h=1350):
     """Top of a 1080x1350 (4:5) window over the part of a 1080x1920 clip that has picture: rows that are
     near-black/flat in every sampled frame (letterbox bars) are skipped, and the window is centred on the rest."""
     import numpy as np
@@ -67,7 +67,7 @@ def content_crop_y(path):
     if len(idx) == 0:
         return 0.05
     top, bot = idx[0] / 192, (idx[-1] + 1) / 192
-    win = 1350 / 1920
+    win = win_h / 1920
     if bot - top <= win:
         y = (top + bot) / 2 - win / 2
     else:
@@ -75,7 +75,12 @@ def content_crop_y(path):
     return float(min(max(0.0, y), 1 - win))
 
 
-def subject_crop(path, times):
+# creator's rule (3 Dec): the clip box is centred at the top and covers more than half of the screen,
+# showing the clip's speaker from head to waist.
+BOX_W, BOX_H, BOX_X, BOX_Y = 1000, 1050, 40, 70
+
+
+def subject_crop(path, times, aspect=0.8):
     """Coach's rule (22 Nov): show the clip's speaker from about the belly/waist to the top of the head,
     not the ceiling, fan, lights or on-screen titles above them. Finds the speaker's face on frames taken
     inside the clip parts that are used, and returns a 4:5 crop (w, h, x, y) in the 1080x1920 clip:
@@ -98,11 +103,12 @@ def subject_crop(path, times):
     if len(boxes) < max(2, len(times) // 3):
         return None
     x, y, w, h = [float(np.median([b[k] for b in boxes])) for k in range(4)]
-    ch = min(1350.0, 4.6 * h)                  # ~0.65 face-heights of headroom above the brow, down to the belly
-    cw = ch * 4 / 5
+    cmax = min(1920.0, 1080.0 / aspect)
+    ch = min(cmax, 4.6 * h)                    # ~0.65 face-heights of headroom above the brow, down to the waist
+    cw = ch * aspect
     # close-up (the 4:5 box can't reach the belly anyway): keep less headroom, so a title sitting just
     # above the head stays out of the box (Allow that pepper rest, 26 Nov)
-    top = y - (0.38 if 4.6 * h > 1350 else 0.65) * h
+    top = y - (0.38 if 4.6 * h > cmax else 0.65) * h
     cx = x + w / 2 - cw / 2
     cx = min(max(0.0, cx), 1080 - cw); top = min(max(0.0, top), 1920 - ch)
     ev = lambda v: int(v) // 2 * 2
@@ -216,7 +222,7 @@ def main():
     ap.add_argument("--hook-freeze", default="on", choices=["on", "off"],
                     help="while she talks before the first clip part (the hook), show the clip frozen in its box")
     ap.add_argument("--box", default=None, help="pip box as W,H,X,Y in px (default: 600x750 in the top-right corner)")
-    ap.add_argument("--watch-zoom", type=float, default=1.3, help="pip: zoom her picture in from the top while she watches the clip, so the phone in her hand (bottom of the frame) is cut off; 1 = off")
+    ap.add_argument("--watch-zoom", type=float, default=1.0, help="pip: zoom her picture in from the top while she watches the clip, so the phone in her hand (bottom of the frame) is cut off; 1 = off")
     ap.add_argument("--clip-crop-rect", default=None, help="pip: exact crop of the clip as W,H,X,Y in its 1080x1920 frame (e.g. to cut letterbox bars)")
     ap.add_argument("--clip-crop-y", type=float, default=None, help="pip: top of the clip's 4:5 crop, as a fraction of its height (default: centred on the clip's picture, skipping black bars)")
     a = ap.parse_args()
@@ -241,10 +247,16 @@ def main():
     shift = 0
     if a.layout == "pip" and edl.get("clip") and face and any(p["type"] == "clip" for p in pieces):
         eyes = face.get("y", 900) + 0.42 * face.get("h", 450)
-        shift = int(min(420, max(0, 80 + 750 + 140 - eyes))) // 2 * 2
+        bw0, bh0, bx0, by0 = map(int, a.box.split(",")) if a.box else (BOX_W, BOX_H, BOX_X, BOX_Y)
+        shift = int(min(720, max(0, by0 + bh0 + 120 - eyes))) // 2 * 2
         if shift < 12: shift = 0     # too small to matter, and too thin a band to blur
         if shift: print(f"her picture moved down {shift}px so the clip box clears her eyes")
-    y = a.caption_y or max(260, (face.get("head_top") or 600) - 30 + shift)
+    # creator's rule (3 Dec): with the big centred clip box her captions sit just below her chest
+    # (kept fully on screen); without a clip they stay just above her head.
+    if shift or (a.layout == "pip" and face and any(p["type"] == "clip" for p in pieces)):
+        y = a.caption_y or int(min(1790, face.get("y", 900) + 2.1 * face.get("h", 450) + shift))
+    else:
+        y = a.caption_y or max(260, (face.get("head_top") or 600) - 30 + shift)
     ass = os.path.join(W, "captions.ass")
     # centre the caption over her head (she isn't always in the middle of the frame)
     x = int(min(780, max(300, face.get("x", 270) + face.get("w", 540) / 2))) if face else 540
@@ -286,15 +298,14 @@ def main():
         else:
             # creator's rule (26 Nov): the clip box is BIG, about a third of the screen, always in the TOP-RIGHT
             # corner; it may overlap her hair/forehead while she watches. 600x750 (4:5) just under TikTok's top tabs.
-            bw, bh, by = 600, 750, 80
-            bx = 1080 - bw - 24
+            bw, bh, bx, by = BOX_W, BOX_H, BOX_X, BOX_Y
         crop = None
         if a.clip_crop == "subject" and a.clip_crop_y is None:
             ts = []
             for p in pieces:
                 if p["type"] == "clip":
                     ts += [p["clip_in"] + (p["clip_out"] - p["clip_in"]) * f for f in (0.15, 0.5, 0.85)]
-            crop = subject_crop(cl_m, ts[:12])
+            crop = subject_crop(cl_m, ts[:12], bw / bh)
         if a.clip_crop_rect:
             crop = tuple(int(v) for v in a.clip_crop_rect.split(","))
         if crop:
@@ -303,8 +314,8 @@ def main():
             print(f"pip box {bw}x{bh} at {bx},{by}, clip cropped to the speaker: {cw}x{ch} at {cx},{cy}")
         else:
             if a.clip_crop_y is None:
-                a.clip_crop_y = content_crop_y(cl_m)
-            box_crop = f"crop=1080:1350:0:{int(a.clip_crop_y * 1920)}"
+                a.clip_crop_y = content_crop_y(cl_m, int(1080 * bh / bw))
+            box_crop = f"crop=1080:{int(1080 * bh / bw) // 2 * 2}:0:{int(a.clip_crop_y * 1920)}"
             print(f"pip box {bw}x{bh} at {bx},{by}, no speaker found: clip crop from {a.clip_crop_y:.2f} of its height")
     # RULE (coach, 22 Nov): when she opens with her own words (the hook, before the first clip part),
     # the clip she is reacting to sits FROZEN in its box on the frame it will start from; it plays only
@@ -322,16 +333,19 @@ def main():
         sh(["ffmpeg", "-y", "-ss", f"{first_clip['clip_in'] + 0.04:.3f}", "-i", cl_m, "-frames:v", "1", "-vf",
             f"{box_crop},scale={bw}:{bh},setsar=1", still])
         print(f"hook: clip frozen in its box for the first {hook_end:.1f}s while she talks")
-    n_caps = captions(pieces, an["words"], y, a.font, a.size, ass, x, fit=((hook_end, 40, bx - 24) if bx + bw / 2 > 540 else (hook_end, bx + bw + 24, 1040)) if still else None)
+    n_caps = captions(pieces, an["words"], y, a.font, a.size, ass, x, fit=((hook_end, 40, bx - 24) if bx + bw / 2 > 540 else (hook_end, bx + bw + 24, 1040)) if still and y < by + bh + 60 else None)
     nma = sum(p["type"] == "me" for p in pieces)          # her audio pieces
     nm = nma + (nc if pip else 0)                          # her video pieces (+ backgrounds under pip clips)
     mv0 = "[0:v]"
-    if shift:
-        g0 = [f"[0:v]split=2[sha][shb]", f"[sha]crop=1080:{1920 - shift}:0:0,pad=1080:1920:0:{shift}[shc]",
-              f"[shb]crop=1080:240:0:0,scale=1080:{shift},boxblur=lr={max(1, min(20, shift // 2 - 1))}:lp=2:cr={max(1, min(10, shift // 4 - 1))}:cp=2[shd]", "[shc][shd]overlay=0:0[mshift]"]
-        mv0 = "[mshift]"
-    else:
-        g0 = []
+    # her picture moves down (blurred wall above) only while the clip box is on screen (hook + watching)
+    def shifted(lin, lout, k):
+        if not shift:
+            return [f"[{lin}]null[{lout}]"]
+        r1, r2 = max(1, min(20, shift // 2 - 1)), max(1, min(10, shift // 4 - 1))
+        return [f"[{lin}]split=2[sa{k}][sb{k}]", f"[sa{k}]crop=1080:{1920 - shift}:0:0,pad=1080:1920:0:{shift}[sc{k}]",
+                f"[sb{k}]crop=1080:240:0:0,scale=1080:{shift},boxblur=lr={r1}:lp=2:cr={r2}:cp=2[sd{k}]",
+                f"[sc{k}][sd{k}]overlay=0:0[{lout}]"]
+    g0 = []
     g = g0 + [f"{mv0}split={nm}" + "".join(f"[mv{i}]" for i in range(nm)) if nm > 1 else f"{mv0}null[mv0]",
          f"[0:a]asplit={nma}" + "".join(f"[ma{i}]" for i in range(nma)) if nma > 1 else "[0:a]anull[ma0]",
          f"[1:v]split={nc}" + "".join(f"[cv{i}]" for i in range(nc)) if nc > 1 else "[1:v]null[cv0]",
@@ -356,12 +370,14 @@ def main():
             if a.watch_zoom > 1:      # creator's rule (27 Nov): hide the phone in her hand while she watches
                 zw, zh = int(1080 / a.watch_zoom) // 2 * 2, int(1920 / a.watch_zoom) // 2 * 2
                 zc = f",crop={zw}:{zh}:{(1080 - zw) // 2}:0,scale=1080:1920,setsar=1"
-            g.append(f"[{bg}]trim=start={b0}:end={b1},setpts=(PTS-STARTPTS)*{d / (b1 - b0):.5f},fps=30{zc}[bg{k}]")
+            g.append(f"[{bg}]trim=start={b0}:end={b1},setpts=(PTS-STARTPTS)*{d / (b1 - b0):.5f},fps=30{zc}[bgr{k}]")
+            g += shifted(f"bgr{k}", f"bg{k}", f"g{k}")
             g.append(f"[{v}]trim=start={s}:end={e},setpts=PTS-STARTPTS,{box_crop},"
                      f"scale={bw}:{bh},setsar=1[bx{k}]")
             g.append(f"[bg{k}][bx{k}]overlay={bx}:{by}:shortest=1,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{k}]")
         elif still and k in hook:
-            g.append(f"[{v}]trim=start={s}:end={e},setpts=PTS-STARTPTS[hb{k}]")
+            g.append(f"[{v}]trim=start={s}:end={e},setpts=PTS-STARTPTS[hr{k}]")
+            g += shifted(f"hr{k}", f"hb{k}", f"h{k}")
             g.append(f"[hb{k}][st{hook.index(k)}]overlay={bx}:{by}:shortest=1,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{k}]")
         else:
             g.append(f"[{v}]trim=start={s}:end={e},setpts=PTS-STARTPTS[v{k}]")
