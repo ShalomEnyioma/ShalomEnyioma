@@ -349,6 +349,8 @@ def main():
             f"{box_crop},scale={bw}:{bh},setsar=1", still])
         print(f"hook: clip frozen in its box for the first {hook_end:.1f}s while she talks")
     if split:
+        # creator's rule (4 Dec): when she talks alone the caption strip sits ABOVE her head
+        y = a.caption_y or int(max(280, (face.get("head_top") or 600) - 200))
         n_caps = captions(pieces, an["words"], y, "Inter Display", 76, ass, 540, chip=True,
                           hook=(hook_end, SPLIT_H) if still else None)
     else:
