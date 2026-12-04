@@ -78,6 +78,7 @@ def content_crop_y(path, win_h=1350):
 # creator's rule (3 Dec): the clip box is centred at the top and covers more than half of the screen,
 # showing the clip's speaker from head to waist.
 BOX_W, BOX_H, BOX_X, BOX_Y = 1000, 1050, 40, 70
+SPLIT_H = 960      # split layout: clip panel height (top), her panel below
 
 
 def subject_crop(path, times, aspect=0.8):
@@ -128,7 +129,7 @@ def text_width(text, size, font_file="/usr/share/fonts/opentype/inter/Inter-Blac
         return 0.62 * size * len(text)
 
 
-def captions(pieces, words, y, font, size, path, x=540, fit=None):
+def captions(pieces, words, y, font, size, path, x=540, fit=None, chip=False, hook=None):
     """fit=(t_end, lo, hi): captions starting before t_end (the hook, while the frozen clip box is on
     screen) must stay between x=lo and x=hi (beside the box); they slide over and, only if needed,
     shrink (never below 40 px)."""
@@ -177,6 +178,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,8,2,2,60,60,0,1
+Style: Chip,{font},{size},&H00FFFFFF,&H00FFFFFF,&H2814243B,&H2814243B,-1,0,0,0,100,100,1,0,3,14,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -200,6 +202,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 w = text_width(t, fs)
                 cx = int(min(max(x, lo + w / 2), hi - w / 2))
                 tags = f"\\pos({cx},{y})" + (f"\\fs{fs}" if fs != size else "")
+            if chip:   # coach's style: bold white capitals on a dark rounded strip
+                t = t.upper()
+                fs = size
+                while fs > 40 and text_width(t, fs) > 980:
+                    fs -= 2
+                cy = hook[1] if hook and s < hook[0] - 0.01 else y
+                tags = f"\\pos(540,{cy})" + (f"\\fs{fs}" if fs != size else "")
+                f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Chip,,0,0,0,,{{{tags}}}{t}\n")
+                continue
             f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{{{tags}}}{t}\n")
     return len(ev)
 
@@ -211,7 +222,7 @@ def main():
     ap.add_argument("--font", default="Inter Black"); ap.add_argument("--size", type=int, default=88)
     ap.add_argument("--fontsdir", default="/usr/share/fonts")
     ap.add_argument("--preview", action="store_true", help="fast low-quality render")
-    ap.add_argument("--layout", choices=["full", "pip"], default="pip",
+    ap.add_argument("--layout", choices=["full", "pip", "split"], default="pip",
                     help="full: clip fills the frame. pip: she stays on screen (her footage from while the clip played) "
                          "and the clip plays in a box in the top corner away from her face, with the clip's sound")
     ap.add_argument("--cta", default="none",
@@ -253,7 +264,7 @@ def main():
         if shift: print(f"her picture moved down {shift}px so the clip box clears her eyes")
     # creator's rule (3 Dec): with the big centred clip box her captions sit just below her chest
     # (kept fully on screen); without a clip they stay just above her head.
-    if shift or (a.layout == "pip" and face and any(p["type"] == "clip" for p in pieces)):
+    if shift or (a.layout in ("pip", "split") and face and any(p["type"] == "clip" for p in pieces)):
         y = a.caption_y or int(min(1790, face.get("y", 900) + 2.1 * face.get("h", 450) + shift))
     else:
         y = a.caption_y or max(260, (face.get("head_top") or 600) - 30 + shift)
@@ -262,7 +273,8 @@ def main():
     x = int(min(780, max(300, face.get("x", 270) + face.get("w", 540) / 2))) if face else 540
     # filter graph
     nc = sum(p["type"] == "clip" for p in pieces)
-    pip = a.layout == "pip" and has_clip
+    pip = a.layout in ("pip", "split") and has_clip
+    split = a.layout == "split" and has_clip
     use_cta = bool(a.cta) and a.cta != "none" and os.path.exists(a.cta)
     if pip:
         # her footage under each clip piece = the moment of her recording where that clip part played
@@ -293,7 +305,10 @@ def main():
         if bad:
             raise SystemExit("pip layout refused, she would be seen speaking silently under the clip:\n  " + "\n  ".join(bad)
                              + "\nFix clip_runs (me_start/me_end) so they cover only the time the clip was playing.")
-        if a.box:
+        if split:
+            # coach's style (4 Dec): clip full width across the top half, her below it, nothing overlapping
+            bw, bh, bx, by = 1080, SPLIT_H, 0, 0
+        elif a.box:
             bw, bh, bx, by = map(int, a.box.split(","))
         else:
             # creator's rule (26 Nov): the clip box is BIG, about a third of the screen, always in the TOP-RIGHT
@@ -333,12 +348,20 @@ def main():
         sh(["ffmpeg", "-y", "-ss", f"{first_clip['clip_in'] + 0.04:.3f}", "-i", cl_m, "-frames:v", "1", "-vf",
             f"{box_crop},scale={bw}:{bh},setsar=1", still])
         print(f"hook: clip frozen in its box for the first {hook_end:.1f}s while she talks")
-    n_caps = captions(pieces, an["words"], y, a.font, a.size, ass, x, fit=((hook_end, 40, bx - 24) if bx + bw / 2 > 540 else (hook_end, bx + bw + 24, 1040)) if still and y < by + bh + 60 else None)
+    if split:
+        n_caps = captions(pieces, an["words"], y, "Inter Display", 76, ass, 540, chip=True,
+                          hook=(hook_end, SPLIT_H) if still else None)
+    else:
+        n_caps = captions(pieces, an["words"], y, a.font, a.size, ass, x, fit=((hook_end, 40, bx - 24) if bx + bw / 2 > 540 else (hook_end, bx + bw + 24, 1040)) if still and y < by + bh + 60 else None)
     nma = sum(p["type"] == "me" for p in pieces)          # her audio pieces
     nm = nma + (nc if pip else 0)                          # her video pieces (+ backgrounds under pip clips)
     mv0 = "[0:v]"
     # her picture moves down (blurred wall above) only while the clip box is on screen (hook + watching)
     def shifted(lin, lout, k):
+        if split:      # her head-to-chest in the lower panel
+            ph = 1920 - SPLIT_H
+            y0 = int(min(max(0, (face.get("head_top") or 400) - 70), 1920 - ph)) // 2 * 2
+            return [f"[{lin}]crop=1080:{ph}:0:{y0},pad=1080:1920:0:{SPLIT_H}[{lout}]"]
         if not shift:
             return [f"[{lin}]null[{lout}]"]
         r1, r2 = max(1, min(20, shift // 2 - 1)), max(1, min(10, shift // 4 - 1))
