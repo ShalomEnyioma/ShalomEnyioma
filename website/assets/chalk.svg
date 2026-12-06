@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- pencil -->
+  <path d="M22 70 L62 30 L72 40 L32 80 L18 84 Z"/><path d="M56 36 L66 46"/>
+  <!-- triangle ruler -->
+  <path d="M150 20 L150 78 L208 78 Z"/><path d="M160 60 L160 68 L168 68"/>
+  <!-- a + b -->
+  <path d="M30 150 q10 -14 18 0 v12 M48 156 q-14 -4 -18 4 q2 8 18 2"/>
+  <path d="M64 146 v16 M56 154 h16"/>
+  <path d="M84 136 v26 q10 6 16 -4 q-2 -12 -16 -6"/>
+  <!-- light bulb -->
+  <path d="M170 140 a18 18 0 1 1 22 0 v10 h-22 z"/><path d="M172 156 h18 M174 162 h14"/>
+  <!-- star -->
+  <path d="M110 200 l5 10 11 2 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -2 z"/>
+  <!-- circle / atom -->
+  <ellipse cx="206" cy="206" rx="20" ry="8"/><ellipse cx="206" cy="206" rx="8" ry="20"/>
+  <!-- squiggle -->
+  <path d="M96 100 q8 -10 16 0 t16 0 t16 0"/>
+</svg>

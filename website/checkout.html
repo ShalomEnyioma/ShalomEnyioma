@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | BrightPath Academy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e6b5c'/%3E%3Cpath d='M27 13 16 7.5 5 13l11 5.5L27 13z' fill='%23f5a524'/%3E%3Cpath d='M9.5 15.5v5c3.8 2.6 9.2 2.6 13 0v-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-simple">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9.5 12 4.5 2 9.5l10 5 10-5z"/><path d="M6 11.5v5c3.5 2.4 8.5 2.4 12 0v-5"/><path d="M22 9.5v6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 2.5-5 2.5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20.5l1.8-5.1A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h8l-1 8 9-12h-8z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-refund" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="BrightPath Academy home">
+      <span class="logo-mark"><svg class="i" style="color:#fff"><use href="#i-cap"/></svg></span>
+      <span>Bright<b>Path</b></span>
+    </a>
+    <span style="display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:.9rem">
+      <svg class="i" style="width:18px;height:18px;color:var(--teal)"><use href="#i-lock"/></svg> Secure checkout
+    </span>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <a href="index.html#pricing" class="back-link"><svg class="i"><use href="#i-arrow-left"/></svg> Back to plans</a>
+    <div class="checkout">
+      <form class="panel" id="checkout-form" novalidate>
+        <h2>Complete your enrollment</h2>
+        <p class="sub">Two quick steps and you’re in. Your access details arrive right after payment.</p>
+
+        <div class="step-label">1 · Choose your plan</div>
+        <div class="plan-options" id="plan-options" role="radiogroup" aria-label="Plan"></div>
+
+        <div class="step-label">2 · Your details</div>
+        <div class="field" id="f-name">
+          <label for="name">Student’s full name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="e.g. Chidi Okafor" required>
+          <span class="err">Please enter the student’s name.</span>
+        </div>
+        <div class="row2">
+          <div class="field" id="f-email">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <span class="err">Please enter a valid email.</span>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0801 234 5678" required>
+            <span class="err">Please enter a valid phone number.</span>
+          </div>
+        </div>
+
+        <div class="notice" id="notice"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="pay-btn" style="margin-top:8px;padding:16px">
+          <svg class="i"><use href="#i-lock"/></svg> <span id="pay-label">Pay now</span>
+        </button>
+        <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:14px">
+          Card, bank transfer and USSD accepted. Payments processed securely by Paystack.
+        </p>
+      </form>
+
+      <aside class="summary">
+        <div class="panel">
+          <h3>Order summary</h3>
+          <div class="line"><span>Plan</span><span id="sum-plan"></span></div>
+          <div class="line"><span>Access</span><span>Lifetime</span></div>
+          <div class="total"><span>Total</span><strong id="sum-total"></strong></div>
+          <div style="font-weight:700;font-size:.9rem">What you get</div>
+          <ul id="sum-features"></ul>
+        </div>
+        <div class="trust">
+          <div><svg class="i"><use href="#i-refund"/></svg> 7-day money-back guarantee, no questions asked</div>
+          <div><svg class="i"><use href="#i-bolt"/></svg> Instant access as soon as payment is confirmed</div>
+          <div><svg class="i"><use href="#i-chat"/></svg> Need help? <a href="#" data-link="whatsapp" style="color:var(--teal);font-weight:700">Chat with us on WhatsApp</a></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/main.js"></script>
+<script>
+(function () {
+  var S = window.SITE;
+  var params = new URLSearchParams(location.search);
+  var current = findPlan(params.get("plan"));
+  var CHECK = '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>';
+
+  var optionsEl = document.getElementById("plan-options");
+  optionsEl.innerHTML = S.plans.map(function (p) {
+    return '<label class="plan-option" data-id="' + escapeHTML(p.id) + '">' +
+      '<input type="radio" name="plan" value="' + escapeHTML(p.id) + '">' +
+      '<span class="radio"></span>' +
+      '<span class="info"><strong>' + escapeHTML(p.name) + (p.popular ? '<span class="pop">Popular</span>' : "") + "</strong>" +
+      "<small>" + escapeHTML(p.tagline) + "</small></span>" +
+      '<span class="amt">' + formatPrice(p.price) + "</span></label>";
+  }).join("");
+
+  function render() {
+    optionsEl.querySelectorAll(".plan-option").forEach(function (el) {
+      var on = el.getAttribute("data-id") === current.id;
+      el.classList.toggle("selected", on);
+      el.querySelector("input").checked = on;
+    });
+    document.getElementById("sum-plan").textContent = current.name;
+    document.getElementById("sum-total").textContent = formatPrice(current.price);
+    document.getElementById("sum-features").innerHTML = current.features.map(function (f) {
+      return "<li>" + CHECK + "<span>" + escapeHTML(f) + "</span></li>";
+    }).join("");
+    document.getElementById("pay-label").textContent = "Pay " + formatPrice(current.price) + " now";
+    history.replaceState(null, "", "?plan=" + encodeURIComponent(current.id));
+  }
+  optionsEl.addEventListener("change", function (e) {
+    if (e.target.name === "plan") { current = findPlan(e.target.value); render(); }
+  });
+  render();
+
+  // Load Paystack only when a key has been added in config.js
+  if (S.paystackPublicKey) {
+    var s = document.createElement("script");
+    s.src = "https://js.paystack.co/v2/inline.js";
+    document.head.appendChild(s);
+  }
+
+  function setInvalid(id, bad) { document.getElementById(id).classList.toggle("invalid", bad); return bad; }
+  var notice = document.getElementById("notice");
+  function showNotice(msg) { notice.textContent = msg; notice.classList.add("show"); }
+
+  document.getElementById("checkout-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    notice.classList.remove("show");
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var bad = false;
+    bad = setInvalid("f-name", name.length < 2) || bad;
+    bad = setInvalid("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || bad;
+    bad = setInvalid("f-phone", phone.replace(/\D/g, "").length < 10) || bad;
+    if (bad) return;
+
+    var thankYou = function (ref, demo) {
+      var q = "?plan=" + encodeURIComponent(current.id) + "&name=" + encodeURIComponent(name.split(" ")[0]);
+      if (ref) q += "&ref=" + encodeURIComponent(ref);
+      if (demo) q += "&demo=1";
+      location.href = "thank-you.html" + q;
+    };
+
+    // Option A: Paystack popup (best, needs paystackPublicKey in config.js)
+    if (S.paystackPublicKey) {
+      if (typeof PaystackPop === "undefined") { showNotice("Payment is still loading. Please try again in a moment."); return; }
+      var parts = name.split(/\s+/);
+      new PaystackPop().newTransaction({
+        key: S.paystackPublicKey,
+        email: email,
+        amount: Math.round(current.price * 100), // smallest unit (kobo)
+        currency: S.currency,
+        firstName: parts[0],
+        lastName: parts.slice(1).join(" "),
+        phone: phone,
+        metadata: {
+          plan: current.id,
+          custom_fields: [
+            { display_name: "Plan", variable_name: "plan", value: current.name },
+            { display_name: "Student name", variable_name: "student_name", value: name },
+            { display_name: "WhatsApp", variable_name: "whatsapp", value: phone }
+          ]
+        },
+        onSuccess: function (tx) { thankYou(tx.reference); },
+        onCancel: function () { showNotice("Payment was cancelled. You can try again whenever you’re ready."); },
+        onError: function (err) { showNotice("Something went wrong: " + (err && err.message ? err.message : "please try again.")); }
+      });
+      return;
+    }
+
+    // Option B: a hosted payment link (Paystack / Selar / Flutterwave page)
+    if (current.paymentLink) { location.href = current.paymentLink; return; }
+
+    // Option C: demo mode, for previewing before payments are set up
+    showNotice("Demo mode: no payment was taken. Add your Paystack public key in assets/config.js to accept real payments.");
+    setTimeout(function () { thankYou("DEMO-" + Date.now(), true); }, 1600);
+  });
+})();
+</script>
+</body>
+</html>
