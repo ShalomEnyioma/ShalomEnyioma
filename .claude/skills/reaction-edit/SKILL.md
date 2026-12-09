@@ -84,6 +84,16 @@ python3 -I $SK/fx.py $SK WORK video.mp4 "<name> - EDITED.mp4" WORK/fx.json
 #           "effects": [{"kind": "zoom"|"think", "from": FRAME, "to": FRAME or -1, "scale": 1.12}],
 #           "sfx": [{"name": "whoosh"|"boom"|"chime", "at": SECONDS}]}
 ```
+A phone recording at 120 fps (or rotated) must first be made into an upright 30 fps master
+(`ffmpeg -i raw -vf fps=30,scale=1080:1920 -c:v libx264 -crf 12 -c:a copy m.mp4`), because fx.py cuts by frame number.
+
+For reaction videos, the grade goes on in render.py (`--grade "<filter>"`; it grades only her footage, never the clip). Effects come after, as a second pass on the rendered edit with `"captions": false` in fx.json. Use `$S/txcode/maptime.py`-style mapping (from the piece list in edl.json) to turn source times into output frames.
+
+Split-layout framing (9 Dec):
+- `--clip-crop-rect 1080,960,0,Y`: pick Y from a clip frame with a 100 px grid, so that head to waist and the clip's captions (title box and word captions) are in. When both can't fit, keep the head and the title.
+- `--me-crop-y Y`: the top of HER lower panel. The default is head_top - 70, and head detection is sometimes wrong when she sits close. Check a frame, and set Y so her hair top to chin is in the panel.
+
+**Clip not played in the recording** (#69, #70, #73, #74 on 9 Dec: she talked her own version and never held the mic to the phone): there are no clip runs. Edit it as a talking piece: cut silences and restarts as usual, then render with `--layout split` and no clip (full frame, chip captions above her head). Don't insert the clip, because it marks nothing she wanted heard. Tell her, so she can say if she wanted the clip at the start.
 
 ## The clip must be the ORIGINAL
 

@@ -116,13 +116,16 @@ def main():
     cenv = db_env(sosfiltfilt(butter(4, [1000, 4000], btype="band", fs=SR, output="sos"), cl))
 
     # ---- creator speech mask
-    floor, level = np.percentile(env, 10), np.percentile(env, 90)
-    thr = max(floor + 30, level - 27)   # breaths and room tails (~-44 dB) count as silence
-    if a.thr is not None: thr = a.thr
     runs_clip = sorted(an["clip_runs"], key=lambda r: r["me_start"])
     allowed = np.ones(len(env), bool)
     for r in runs_clip:
-        allowed[int(r["me_start"] * 100) - 2: int(r["me_end"] * 100) + 2] = False
+        allowed[max(0, int(r["me_start"] * 100) - 2): int(r["me_end"] * 100) + 2] = False
+    # 9 Dec: measure her floor/level only OUTSIDE clip playback; a long loud playback (#64: 162 s of clip,
+    # 10 s of her) pushed the threshold to -9 dB and dropped almost all her words
+    ref = env[allowed] if allowed.sum() > 300 else env
+    floor, level = np.percentile(ref, 10), np.percentile(ref, 90)
+    thr = max(floor + 30, level - 27)   # breaths and room tails (~-44 dB) count as silence
+    if a.thr is not None: thr = a.thr
     for rng in filter(None, a.cut_time.split(",")):
         s, e = map(float, rng.split("-")); allowed[int(s * 100): int(e * 100)] = False
     mask = (env > thr) & allowed
@@ -144,6 +147,13 @@ def main():
     if g: groups.append(g)
     for g in groups:
         ws = transcribe(rec, me, g[0][0], g[-1][1])
+        # 9 Dec: on its own a fast line can come back (nearly) empty from the recogniser (#64's opening
+        # "What you're about to watch will contradict a lot of things"); then borrow analyze.py's words
+        # (whole-region context) for the part of the group the recogniser left without words
+        first = ws[0]["start"] if ws else g[-1][1]
+        if first - g[0][0] > 1.0:
+            extra = [dict(w) for w in an.get("words", []) if g[0][0] - 0.1 <= w["start"] < first - 0.05]
+            ws = extra + ws
         for w in ws:   # attach each word to the segment containing (or nearest to) its start
             mid = w["start"] + 0.05
             best = min(range(len(g)), key=lambda k: 0 if g[k][0] <= mid <= g[k][1] else min(abs(mid - g[k][0]), abs(mid - g[k][1])))
@@ -168,12 +178,19 @@ def main():
         for k, sg in enumerate(segs):
             if k in kept: continue
             for j in (k - 1, k + 1):
-                if j in anchor and (abs(segs[j][1] - sg[0]) < 0.25 or abs(sg[1] - segs[j][0]) < 0.25):
+                gap = min(abs(segs[j][1] - sg[0]), abs(sg[1] - segs[j][0])) if j in anchor else 9
+                # 9 Dec (#69 "never for-GET"): a burst at full speech level, long enough to be a word, is a
+                # word ending even when the pause before it is a little longer (up to 0.5 s)
+                wordlike = (sg[1] - sg[0]) >= 0.15 and env[int(sg[0] * 100):int(sg[1] * 100)].max() >= level - 12
+                if j in anchor and (gap < 0.25 or (gap < 0.5 and wordlike)):
                     a0 = segs[anchor[j]]
                     if max(0.0, sg[0] - a0[1], a0[0] - sg[1]) <= 1.5:
                         kept.add(k); anchor[k] = anchor[j]; seg_words[(sg[0], sg[1])] = []; grown = True
                         break
         if not grown: break
+    for k, sg in enumerate(segs):
+        if k not in kept:
+            print(f"dropped wordless burst {sg[0]:.2f}-{sg[1]:.2f} (peak {env[int(sg[0] * 100):int(sg[1] * 100)].max():.0f} dB): check it is not a word")
     segs = [sg for k, sg in enumerate(segs) if k in kept]
 
     # ---- apply word cuts by splitting segments at the quietest frame between words

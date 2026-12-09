@@ -25,7 +25,7 @@ def q(t):  # snap to the frame grid so audio and video cut at the same instant
     return round(round(t * FPS) / FPS, 4)
 
 
-def mezzanine(src, dst, preview, denoise=False):
+def mezzanine(src, dst, preview, denoise=False, grade=None):
     """Upright, constant 30 fps, 1080x1920 cover-crop, starting at t=0, plus normalised 48 kHz audio.
     denoise (her recording): noise profile learned from her pauses and removed by denoise.py
     (27 Nov: the creator rejected a heavy FFT/NLM clean-up that swallowed her voice; this one keeps it)."""
@@ -38,7 +38,7 @@ def mezzanine(src, dst, preview, denoise=False):
         sh([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "denoise.py"), raw, clean])
         audio_in, amap = ["-i", src, "-i", clean], ["-map", "0:v:0", "-map", "1:a:0"]
     sh(["ffmpeg", "-y"] + audio_in + amap + ["-vf",
-        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p",
+        (grade + "," if grade else "") + "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p",
         "-c:v", "libx264", "-preset", "ultrafast" if preview else "veryfast", "-crf", "16",
         "-af", ("" if denoise else "highpass=f=70,") + "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2",
         "-c:a", "pcm_s16le", "-fps_mode", "cfr", dst])
@@ -236,12 +236,14 @@ def main():
     ap.add_argument("--watch-zoom", type=float, default=1.0, help="pip: zoom her picture in from the top while she watches the clip, so the phone in her hand (bottom of the frame) is cut off; 1 = off")
     ap.add_argument("--clip-crop-rect", default=None, help="pip: exact crop of the clip as W,H,X,Y in its 1080x1920 frame (e.g. to cut letterbox bars)")
     ap.add_argument("--clip-crop-y", type=float, default=None, help="pip: top of the clip's 4:5 crop, as a fraction of its height (default: centred on the clip's picture, skipping black bars)")
+    ap.add_argument("--me-crop-y", type=int, default=None, help="split: top of HER 1080x960 panel in her 1080x1920 frame (default: head_top - 70); set it when she sits close and her mouth/chin is cut")
+    ap.add_argument("--grade", default=None, help="ffmpeg colour grade for HER footage only (creator's standard look, see SKILL.md); the clip is never graded")
     a = ap.parse_args()
     W = a.workdir
     edl = json.load(open(os.path.join(W, "edl.json")))
     an = json.load(open(os.path.join(W, "analysis.json")))
-    me_m, cl_m = os.path.join(W, "me_mezz_nr.mkv"), os.path.join(W, "clip_mezz.mkv")
-    mezzanine(edl["reaction"], me_m, a.preview, denoise=True)
+    me_m, cl_m = os.path.join(W, "me_mezz_nr_g.mkv" if a.grade else "me_mezz_nr.mkv"), os.path.join(W, "clip_mezz.mkv")
+    mezzanine(edl["reaction"], me_m, a.preview, denoise=True, grade=a.grade)
     has_clip = bool(edl.get("clip"))           # captions-only videos have no clip
     if has_clip:
         mezzanine(edl["clip"], cl_m, a.preview)
@@ -362,7 +364,8 @@ def main():
     def shifted(lin, lout, k):
         if split:      # her head-to-chest in the lower panel
             ph = 1920 - SPLIT_H
-            y0 = int(min(max(0, (face.get("head_top") or 400) - 70), 1920 - ph)) // 2 * 2
+            y0 = a.me_crop_y if a.me_crop_y is not None else (face.get("head_top") or 400) - 70
+            y0 = int(min(max(0, y0), 1920 - ph)) // 2 * 2
             return [f"[{lin}]crop=1080:{ph}:0:{y0},pad=1080:1920:0:{SPLIT_H}[{lout}]"]
         if not shift:
             return [f"[{lin}]null[{lout}]"]

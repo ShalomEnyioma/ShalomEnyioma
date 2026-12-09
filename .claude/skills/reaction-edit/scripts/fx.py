@@ -2,9 +2,11 @@
 import json,sys,subprocess
 SK,W,src,out,cfgp=sys.argv[1:6]; cfg=json.load(open(cfgp))
 sys.path.insert(0,SK); import render
-e=json.load(open(W+'/edl.json')); p=e['pieces'][0]; p['_dur']=p['out']-p['in']
-y=cfg.get('caption_y') or int(max(280,e['face']['head_top']-200))
-ass=W+'/caps.ass'; print('captions',render.captions([p],p['words'],y,"Inter Display",76,ass,540,chip=True),'y',y)
+caps=cfg.get('captions',True)   # false: SRC is an already rendered edit (reaction videos): effects + sound only
+if caps:
+    e=json.load(open(W+'/edl.json')); p=e['pieces'][0]; p['_dur']=p['out']-p['in']
+    y=cfg.get('caption_y') or int(max(280,e['face']['head_top']-200))
+    ass=W+'/caps.ass'; print('captions',render.captions([p],p['words'],y,"Inter Display",76,ass,540,chip=True),'y',y)
 F=30; cx,cy=cfg['face_center']; grade=cfg.get('grade') or 'null'
 fx=sorted(cfg['effects'],key=lambda f:f['from'])  # {kind: zoom|think, from: frame, to: frame or -1}
 cuts=[0]
@@ -28,7 +30,7 @@ for k,(a,b,f) in enumerate(segs):
         vf.append(zoom(f"t{k}",f"u{k}",f.get('scale',1.06)))
         vf.append(f"[u{k}]hue=s=0,eq=contrast=1.15:brightness=-0.10,vignette=angle=PI/3.2[v{k}]")
 vf.append("".join(f"[v{k}]" for k in range(len(segs)))+f"concat=n={len(segs)}:v=1:a=0,fps=30[vc]")
-vf.append(f"[vc]subtitles={ass}:fontsdir=/usr/share/fonts[vout]")
+vf.append(f"[vc]subtitles={ass}:fontsdir=/usr/share/fonts[vout]" if caps else "[vc]null[vout]")
 SFX={'whoosh':"anoisesrc=color=pink:d=0.45:a=1,highpass=f=400,lowpass=f=5000,afade=t=in:d=0.28:curve=exp,afade=t=out:st=0.28:d=0.17,volume=3.2",
      'boom':"aevalsrc='0.9*sin(2*PI*(42+70*exp(-t*18))*t)*exp(-t*3.5)':d=1.3:s=48000,volume=0.55",
      'chime':"aevalsrc='0.25*(sin(2*PI*1568*t)+0.6*sin(2*PI*2352*t)+0.3*sin(2*PI*3136*t))*exp(-t*4)':d=1.2:s=48000,volume=1.2"}
