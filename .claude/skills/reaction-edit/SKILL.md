@@ -48,6 +48,16 @@ python3 -I $SK/render.py WORK "<name> - EDITED.mp4"
 - Review the WORDS like an editor: fix accent mishearings (cross-check doubtful lines with whisper small.en), and hide stammered or restarted words in the captions only (`--say ID=`). The audio and video are never changed.
 - Check: duration equals the original, frames show captions above the head, then deliver as usual.
 
+## Sending clips for her to react to (creator's rule)
+
+She downloads clips to her phone to play them while she records, and full-quality files are too slow to download. Whenever you send her a saved clip to react to, send the small phone copy, never the full file:
+
+```bash
+bash $SK/scripts/phonecopy.sh "<title> (original).mp4" "<#> - <title>.mp4"   # 480p, ~290 kbps: 1-6 MB
+```
+
+Name it with its number first ("53 - Be the first.mp4") so her recording can be matched to it. Keep the full-quality original for editing: the edit always uses the original, never the phone copy.
+
 ## The clip must be the ORIGINAL
 
 **Exception (creator, 27 Nov): when she reacted to a reactor's/pastor's video and says to follow that version, use THAT version's scene, cut out of it** (only the scene area: no reactor face, voice or talking parts; watermark blurred with `delogo`; letterboxed into 1080x1920 and cropped with `--clip-crop-rect`). Her phone then matches it exactly, so every playback syncs by waveform. Always check which copy her phone played before choosing the clip.
