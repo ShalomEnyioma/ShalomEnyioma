@@ -58,6 +58,33 @@ bash $SK/scripts/phonecopy.sh "<title> (original).mp4" "<#> - <title>.mp4"   # 4
 
 Name it with its number first ("53 - Be the first.mp4") so her recording can be matched to it. Keep the full-quality original for editing: the edit always uses the original, never the phone copy.
 
+## Colour grade and quick effects (creator's rule, 9 Dec 2026)
+
+**Grade every new recording** to her standard look unless she says it's already graded (then leave its colour alone). Her own setting in Samsung Studio was Exposure +38, Contrast +53 and Sharpness +71. Matched against her graded "TEST" video (same room), it gives deeper curtains, warmer and richer skin, and more punch and sharpness. The ffmpeg equivalent is:
+
+```
+colorchannelmixer=rr=1.02:gg=0.99:bb=0.94,curves=master='0/0 0.12/0.03 0.235/0.12 0.40/0.33 0.596/0.604 0.78/0.83 1/1',eq=saturation=1.15,unsharp=5:5:0.9
+```
+
+Check one frame before and after: skin should look rich brown, not orange, and highlights on her forehead should not burn out. In a different room or light, re-match it against TEST.
+
+**Add one or two quick effects** per video. Each lasts about a second, to keep viewers hooked:
+- `think`: when she pauses, smiles or says an aside, the frame goes dark black and white with a slight push-in for ~1.2 s, with a low `boom`, then snaps back.
+- `zoom`: a 1.12x punch-in on her face for a quoted line ("Of course, I expect that from you") or a final line, with a `whoosh` placed in the pause just before it.
+- `chime`: a soft bell in a pause after a warm line ("You are beautiful").
+
+The sounds are synthesized in `fx.py`, so there's no copyright risk. Trending TikTok sounds have to be added in the TikTok app. Put effects only where her delivery gives a natural moment, and say where they went.
+
+For talking-only videos, grade, captions (strip above her head), effects and sound all go on in one pass:
+
+```bash
+python3 -I $SK/captions_only.py video.mp4 WORK --models "$MODELS"     # words; fix them in WORK/edl.json
+python3 -I $SK/fx.py $SK WORK video.mp4 "<name> - EDITED.mp4" WORK/fx.json
+# fx.json: {"grade": "<filter above, or null if already graded>", "face_center": [x, y],
+#           "effects": [{"kind": "zoom"|"think", "from": FRAME, "to": FRAME or -1, "scale": 1.12}],
+#           "sfx": [{"name": "whoosh"|"boom"|"chime", "at": SECONDS}]}
+```
+
 ## The clip must be the ORIGINAL
 
 **Exception (creator, 27 Nov): when she reacted to a reactor's/pastor's video and says to follow that version, use THAT version's scene, cut out of it** (only the scene area: no reactor face, voice or talking parts; watermark blurred with `delogo`; letterboxed into 1080x1920 and cropped with `--clip-crop-rect`). Her phone then matches it exactly, so every playback syncs by waveform. Always check which copy her phone played before choosing the clip.
