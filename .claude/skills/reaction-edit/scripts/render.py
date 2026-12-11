@@ -78,7 +78,9 @@ def content_crop_y(path, win_h=1350):
 # creator's rule (3 Dec): the clip box is centred at the top and covers more than half of the screen,
 # showing the clip's speaker from head to waist.
 BOX_W, BOX_H, BOX_X, BOX_Y = 1000, 1050, 40, 70
-SPLIT_H = 960      # split layout: clip panel height (top), her panel below
+SPLIT_H = 780      # split layout: clip panel height (top), her panel below.
+# creator's rule (11 Dec): the clip must NOT take half the screen; it sits up top (~40%) so her panel is
+# taller and shows her from the top of her head down to above her chest, with no empty space over her head.
 
 
 def subject_crop(path, times, aspect=0.8):
@@ -216,6 +218,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def main():
+    global SPLIT_H
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir"); ap.add_argument("out")
     ap.add_argument("--caption-y", type=int, default=None, help="baseline of the caption in px (default: just above the head)")
@@ -236,9 +239,11 @@ def main():
     ap.add_argument("--watch-zoom", type=float, default=1.0, help="pip: zoom her picture in from the top while she watches the clip, so the phone in her hand (bottom of the frame) is cut off; 1 = off")
     ap.add_argument("--clip-crop-rect", default=None, help="pip: exact crop of the clip as W,H,X,Y in its 1080x1920 frame (e.g. to cut letterbox bars)")
     ap.add_argument("--clip-crop-y", type=float, default=None, help="pip: top of the clip's 4:5 crop, as a fraction of its height (default: centred on the clip's picture, skipping black bars)")
-    ap.add_argument("--me-crop-y", type=int, default=None, help="split: top of HER 1080x960 panel in her 1080x1920 frame (default: head_top - 70); set it when she sits close and her mouth/chin is cut")
+    ap.add_argument("--me-crop-y", type=int, default=None, help="split: top of HER panel in her 1080x1920 frame (default: head_top - 30). Her head must touch the top of the panel: no wall/light above it, and her neck and upper chest visible. Check it on a frame; analyze.py's head_top can be off")
+    ap.add_argument("--split-h", type=int, default=None, help="split: height of the clip panel at the top (default 780, about 40%% of the screen)")
     ap.add_argument("--grade", default=None, help="ffmpeg colour grade for HER footage only (creator's standard look, see SKILL.md); the clip is never graded")
     a = ap.parse_args()
+    if a.split_h: SPLIT_H = a.split_h // 2 * 2
     W = a.workdir
     edl = json.load(open(os.path.join(W, "edl.json")))
     an = json.load(open(os.path.join(W, "analysis.json")))
@@ -364,7 +369,7 @@ def main():
     def shifted(lin, lout, k):
         if split:      # her head-to-chest in the lower panel
             ph = 1920 - SPLIT_H
-            y0 = a.me_crop_y if a.me_crop_y is not None else (face.get("head_top") or 400) - 70
+            y0 = a.me_crop_y if a.me_crop_y is not None else (face.get("head_top") or 400) - 30
             y0 = int(min(max(0, y0), 1920 - ph)) // 2 * 2
             return [f"[{lin}]crop=1080:{ph}:0:{y0},pad=1080:1920:0:{SPLIT_H}[{lout}]"]
         if not shift:

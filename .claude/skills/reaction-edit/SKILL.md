@@ -14,7 +14,7 @@ description: Edit the creator's TikTok recordings. Reaction mode (recording + cl
 4. **Clip parts play in a box while she stays on screen (coach layout, the creator's standing choice).** While she recorded, she held the mic to her phone; those stretches mark *which part of the clip she wants heard*. In the edit the ORIGINAL clip (video and its own audio) plays in a BIG box CENTRED at the top, covering more than half of the screen (1000x1050 at x 40, y 70 by default; creator's rule, 3 Dec: the corner box was too small), showing the clip's speaker from the head down to the chest/waist with their on-screen captions visible, never only the top of the picture or titles with the person cut off, and under it she is on screen watching: her own footage from the moment that clip part was playing in her recording. When she speaks, it is her alone, full frame, with captions. (`render.py` does this by default: `--layout pip`.)
 5. **Ratio 9:16** (1080x1920, 30 fps).
 6. **Captions only on the creator's speech**, 1 to 3 words at a time, positioned **just below her chest** in reaction videos with the big centred box (creator's rule, 3 Dec), always fully on screen; just above her head in captions-only videos. No captions over the clip (it has its own).
-7. That's all. No music, zooms, sound effects, B-roll or transitions unless the user asks.
+7. That's all. No music, B-roll or transitions unless the user asks. The zoom effect follows the 11 Dec rule under "Quick effects" (no black-and-white effect).
 8. **Clip and creator never overlap.** While the clip plays, she is only watching or listening; while she speaks, the clip is not playing. She is never seen speaking without sound while the clip plays, and no line of hers is ever seen or heard twice. (In the pip layout her footage under the box must come from the exact moment that clip part was playing in her recording, never from a moment she was talking: render.py refuses otherwise. Check with a face strip: sample her face every ~1 s through every clip part and confirm her mouth is closed or reacting, not talking.)
 9. **Follow-button CTA: PAUSED (coach, 22 Nov).** Do NOT add it. Her coach wants it hidden until she has done 60 days of one-on-one coaching (from 22 Nov 2026, so not before ~21 Jan 2027, and only when she asks). The asset is ready: `assets/follow_cta.mov` (from `scripts/make_cta.py`: a red "Follow" button, cursor click, "Following", once every 10 s, top-left, never any "follow my account" text); switch it on with `render.py --cta ../assets/follow_cta.mov`.
 10. **Frozen clip during the hook (coach's rule, 22 Nov).** When she opens the video with her own words before the first clip part, the clip sits FROZEN in its box (top-right) on the exact frame it will start from, for as long as she talks. It starts playing only when she stops. render.py does this by default (`--hook-freeze off` to disable). While the frozen box is up, her captions stay at the same height but slide left of the box (shrinking only if a chunk is too wide, never below 60 px). Apply to every reaction video edited from now on; older videos are only redone one at a time when she brings them.
@@ -68,10 +68,12 @@ colorchannelmixer=rr=1.02:gg=0.99:bb=0.94,curves=master='0/0 0.12/0.03 0.235/0.1
 
 Check one frame before and after: skin should look rich brown, not orange, and highlights on her forehead should not burn out. In a different room or light, re-match it against TEST.
 
-**Add one or two quick effects** per video. Each lasts about a second, to keep viewers hooked:
-- `think`: when she pauses, smiles or says an aside, the frame goes dark black and white with a slight push-in for ~1.2 s, with a low `boom`, then snaps back.
-- `zoom`: a 1.12x punch-in on her face for a quoted line ("Of course, I expect that from you") or a final line, with a `whoosh` placed in the pause just before it.
-- `chime`: a soft bell in a pause after a warm line ("You are beautiful").
+**Quick effects: zoom only, and only where she earns it** (creator's rule, 11 Dec 2026, replaces the 9 Dec list):
+- **No `think` (black and white) effect.** She found it unnecessary. Don't use it unless she asks for it again.
+- `zoom` + `whoosh`: a short punch-in on her face (about 1 s, 1.08-1.12x; use 1.08 when the caption sits high) with a `whoosh` in the pause just before it. Use it only at a moment where **both** are true:
+  1. **The transcript** shows her doubting or correcting herself, then carrying on: a self-correction ("It is, in fact, it's not even you, it is your future you"), a hedge ("I think, to an extent"), or a pause while she searches for the word ("in... quality currency").
+  2. **Her face** shows a gesture there (raised brows, a look aside, a smirk). Check a frame before you place it.
+- If no moment meets both, add no effect. One or two per video at most. `chime` is still allowed in a pause after a warm line.
 
 The sounds are synthesized in `fx.py`, so there's no copyright risk. Trending TikTok sounds have to be added in the TikTok app. Put effects only where her delivery gives a natural moment, and say where they went.
 
@@ -89,9 +91,12 @@ A phone recording at 120 fps (or rotated) must first be made into an upright 30 
 
 For reaction videos, the grade goes on in render.py (`--grade "<filter>"`; it grades only her footage, never the clip). Effects come after, as a second pass on the rendered edit with `"captions": false` in fx.json. Use `$S/txcode/maptime.py`-style mapping (from the piece list in edl.json) to turn source times into output frames.
 
-Split-layout framing (9 Dec):
-- `--clip-crop-rect 1080,960,0,Y`: pick Y from a clip frame with a 100 px grid, so that head to waist and the clip's captions (title box and word captions) are in. When both can't fit, keep the head and the title.
-- `--me-crop-y Y`: the top of HER lower panel. The default is head_top - 70, and head detection is sometimes wrong when she sits close. Check a frame, and set Y so her hair top to chin is in the panel.
+Split-layout framing (creator's rule, 11 Dec 2026, replaces 9 Dec):
+- **The clip must not cover half the screen.** It sits at the top in a 1080x780 box (render.py's default `SPLIT_H = 780`, about 40%), and her panel below it is 1080x1140.
+- **No empty space above her head.** Never show the wall, curtains or ceiling light above her. Her head (hair top) touches the top of her panel, and the panel shows her head, neck and upper chest down to just above her breast. Never cut off her jaw or neck.
+  - Set `--me-crop-y Y` from a gridded frame of HER during the clip playback: Y = hair top minus ~10-20 px. analyze.py's head_top is often wrong (#61 said 272 when her hair top was ~650), so always check a frame.
+- `--clip-crop-rect 1080,780,0,Y`: pick Y from a gridded clip frame so the clip speaker shows from head to neck/shoulders. If the clip's own subtitles don't fit too, keep the speaker's face.
+- Check one mid-clip frame of the output before sending: there should be no gap above her head, and her jaw and neck must be in view.
 
 **Clip not played in the recording** (#69, #70, #73, #74 on 9 Dec: she talked her own version and never held the mic to the phone): there are no clip runs. Edit it as a talking piece: cut silences and restarts as usual, then render with `--layout split` and no clip (full frame, chip captions above her head). Don't insert the clip, because it marks nothing she wanted heard. Tell her, so she can say if she wanted the clip at the start.
 
