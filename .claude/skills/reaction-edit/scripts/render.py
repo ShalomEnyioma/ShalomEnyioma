@@ -240,6 +240,7 @@ def main():
     ap.add_argument("--clip-crop-rect", default=None, help="pip: exact crop of the clip as W,H,X,Y in its 1080x1920 frame (e.g. to cut letterbox bars)")
     ap.add_argument("--clip-crop-y", type=float, default=None, help="pip: top of the clip's 4:5 crop, as a fraction of its height (default: centred on the clip's picture, skipping black bars)")
     ap.add_argument("--me-crop-y", type=int, default=None, help="split: top of HER panel in her 1080x1920 frame (default: head_top - 30). Her head must touch the top of the panel: no wall/light above it, and her neck and upper chest visible. Check it on a frame; analyze.py's head_top can be off")
+    ap.add_argument("--me-zoom", type=float, default=1.0, help="split: zoom HER panel in (e.g. 1.25) when her head is small in the recording, so the panel shows head to just above the chest instead of down to the waist. --me-crop-y is still the top of the panel in her 1080x1920 frame")
     ap.add_argument("--split-h", type=int, default=None, help="split: height of the clip panel at the top (default 780, about 40%% of the screen)")
     ap.add_argument("--grade", default=None, help="ffmpeg colour grade for HER footage only (creator's standard look, see SKILL.md); the clip is never graded")
     a = ap.parse_args()
@@ -370,8 +371,12 @@ def main():
         if split:      # her head-to-chest in the lower panel
             ph = 1920 - SPLIT_H
             y0 = a.me_crop_y if a.me_crop_y is not None else (face.get("head_top") or 400) - 30
-            y0 = int(min(max(0, y0), 1920 - ph)) // 2 * 2
-            return [f"[{lin}]crop=1080:{ph}:0:{y0},pad=1080:1920:0:{SPLIT_H}[{lout}]"]
+            z = max(1.0, a.me_zoom or 1.0)
+            cw, ch = int(1080 / z) // 2 * 2, int(ph / z) // 2 * 2
+            y0 = int(min(max(0, y0), 1920 - ch)) // 2 * 2
+            fx = (face.get("x", 340) + face.get("w", 400) / 2) if face else 540
+            x0 = int(min(max(0, fx - cw / 2), 1080 - cw)) // 2 * 2
+            return [f"[{lin}]crop={cw}:{ch}:{x0}:{y0},scale=1080:{ph},setsar=1,pad=1080:1920:0:{SPLIT_H}[{lout}]"]
         if not shift:
             return [f"[{lin}]null[{lout}]"]
         r1, r2 = max(1, min(20, shift // 2 - 1)), max(1, min(10, shift // 4 - 1))

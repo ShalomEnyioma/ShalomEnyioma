@@ -95,8 +95,10 @@ Split-layout framing (creator's rule, 11 Dec 2026, replaces 9 Dec):
 - **The clip must not cover half the screen.** It sits at the top in a 1080x780 box (render.py's default `SPLIT_H = 780`, about 40%), and her panel below it is 1080x1140.
 - **No empty space above her head.** Never show the wall, curtains or ceiling light above her. Her head (hair top) touches the top of her panel, and the panel shows her head, neck and upper chest down to just above her breast. Never cut off her jaw or neck.
   - Set `--me-crop-y Y` from a gridded frame of HER during the clip playback: Y = hair top minus ~10-20 px. analyze.py's head_top is often wrong (#61 said 272 when her hair top was ~650), so always check a frame.
+  - If her head is small in the recording (she sat back from the phone, e.g. #55 and #56, where the panel at 1x showed her down to the waist), add `--me-zoom 1.2`-`1.25`: the panel zooms in around her face so it shows head to just above the chest. `--me-crop-y` stays the panel top in her 1080x1920 frame.
 - `--clip-crop-rect 1080,780,0,Y`: pick Y from a gridded clip frame so the clip speaker shows from head to neck/shoulders. If the clip's own subtitles don't fit too, keep the speaker's face.
-- Check one mid-clip frame of the output before sending: there should be no gap above her head, and her jaw and neck must be in view.
+- Check one mid-clip frame of the output before sending: there should be no gap above her head, and her jaw and neck must be in view. Check the clip box on several frames too: the speaker moves, so a crop that fits one frame can cut her head on another (#56: Y=550 cut the headband, Y=420 fit).
+- "Delete" said on camera is an instruction to the editor (#55: "The information they give you is verdict. Delete. The information they give you, their behavior is…"): cut it AND the flubbed line before it.
 
 **Clip not played in the recording** (#69, #70, #73, #74 on 9 Dec: she talked her own version and never held the mic to the phone): there are no clip runs. Edit it as a talking piece: cut silences and restarts as usual, then render with `--layout split` and no clip (full frame, chip captions above her head). Don't insert the clip, because it marks nothing she wanted heard. Tell her, so she can say if she wanted the clip at the start.
 
