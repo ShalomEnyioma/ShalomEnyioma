@@ -26,9 +26,15 @@ export type Scene = {
   sfx?: Sfx;
 };
 
+// One line of a conversation video. "you" = the creator, "ai" = the assistant.
+export type ChatTurn = { speaker: 'you' | 'ai'; text: string; start: number; end: number };
+
 export type VideoSpec = {
   title?: string;
   durationSec: number;
+  voiceover?: string; // file in studio/public, plays from 0 (for videos without footage)
+  chat?: ChatTurn[]; // when set (and no footage), a chat window replaces the presenter
+  chatName?: string; // name shown on the chat window, default "Claude"
   footage?: string; // file in studio/public (e.g. "footage/take1.mp4") or https URL
   footageStartSec?: number;
   captions: Caption[];

@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { BRAND, CANVAS, PRESENTER_FRAME } from './brand';
 import { CardArea } from './components/Cards';
 import { Captions } from './components/Captions';
+import { ChatPanel } from './components/ChatPanel';
 import { Presenter } from './components/Presenter';
 import { GridBackground, HandleTag, HeaderPill, ProgressBar } from './components/Stage';
 import type { Scene, VideoSpec } from './types';
@@ -44,6 +45,7 @@ export const ShallyShort: React.FC<VideoSpec> = (spec) => {
 
   const footageStart = Math.round((spec.footageStartSec ?? 0) * fps);
   const onStage = p > 0.5;
+  const chatMode = !spec.footage && !!spec.chat?.length;
   const captionBottom = onStage ? CANVAS.height - PRESENTER_FRAME.y + 40 : 470;
 
   return (
@@ -64,7 +66,11 @@ export const ShallyShort: React.FC<VideoSpec> = (spec) => {
           boxShadow: p > 0.5 ? '0 30px 70px rgba(0,0,0,0.25)' : 'none',
         }}
       >
-        <Presenter footage={spec.footage} startFrom={footageStart} zoom={zoom} />
+        {chatMode ? (
+          <ChatPanel turns={spec.chat!} words={spec.captions} t={t} p={p} aiName={spec.chatName ?? 'Claude'} zoom={zoom} />
+        ) : (
+          <Presenter footage={spec.footage} startFrom={footageStart} zoom={zoom} />
+        )}
       </div>
 
       {/* Scene overlays */}
@@ -76,10 +82,12 @@ export const ShallyShort: React.FC<VideoSpec> = (spec) => {
         </Sequence>
       ))}
 
-      <Captions words={spec.captions} bottom={captionBottom} onLight={onStage} />
-      <HandleTag onDark={p < 0.5} />
+      {/* In a chat video the full-screen bubbles are the captions. */}
+      {(!chatMode || onStage) && <Captions words={spec.captions} bottom={captionBottom} onLight={onStage} />}
+      <HandleTag onDark={p < 0.5 && !chatMode} />
       <ProgressBar progress={frame / durationInFrames} />
 
+      {spec.voiceover && <Audio src={staticFile(spec.voiceover)} />}
       {spec.music && <Audio src={staticFile(spec.music)} volume={spec.musicVolume ?? 0.12} loop />}
     </AbsoluteFill>
   );

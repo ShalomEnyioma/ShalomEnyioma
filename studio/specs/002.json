@@ -1,0 +1,736 @@
+{
+ "title": "002 Claude chat",
+ "durationSec": 39.1,
+ "voiceover": "audio/002-dialogue.mp3",
+ "chatName": "Claude",
+ "chat": [
+  {
+   "speaker": "you",
+   "text": "Claude, why do my videos keep flopping?",
+   "start": 0.21,
+   "end": 2.503
+  },
+  {
+   "speaker": "ai",
+   "text": "You're guessing. Let's stop.",
+   "start": 2.783,
+   "end": 4.867
+  },
+  {
+   "speaker": "you",
+   "text": "Where do we start?",
+   "start": 5.147,
+   "end": 6.082
+  },
+  {
+   "speaker": "ai",
+   "text": "One. I study what's working in your niche. Patterns, never copying.",
+   "start": 6.362,
+   "end": 10.698
+  },
+  {
+   "speaker": "ai",
+   "text": "Two. I write it in your voice, with three hooks to pick from.",
+   "start": 11.108,
+   "end": 14.492
+  },
+  {
+   "speaker": "you",
+   "text": "And if it sounds copied?",
+   "start": 14.752,
+   "end": 16.186
+  },
+  {
+   "speaker": "ai",
+   "text": "Three. I check it against every video I studied, then fact-check every claim.",
+   "start": 16.466,
+   "end": 20.976
+  },
+  {
+   "speaker": "you",
+   "text": "AI video?",
+   "start": 21.256,
+   "end": 22.283
+  },
+  {
+   "speaker": "ai",
+   "text": "No. Four. I write code that draws every frame.",
+   "start": 22.563,
+   "end": 26.011
+  },
+  {
+   "speaker": "you",
+   "text": "But I no sabi code o.",
+   "start": 26.291,
+   "end": 28.097
+  },
+  {
+   "speaker": "ai",
+   "text": "You don't need to. Nothing posts without your yes.",
+   "start": 28.377,
+   "end": 31.471
+  },
+  {
+   "speaker": "you",
+   "text": "You made this video?",
+   "start": 31.751,
+   "end": 32.976
+  },
+  {
+   "speaker": "ai",
+   "text": "Every frame.",
+   "start": 33.256,
+   "end": 34.237
+  },
+  {
+   "speaker": "you",
+   "text": "Want this set up for you? Link in my bio.",
+   "start": 34.517,
+   "end": 37.599
+  }
+ ],
+ "captions": [
+  {
+   "text": "Claude,",
+   "start": 0.21,
+   "end": 0.64
+  },
+  {
+   "text": "why",
+   "start": 0.756,
+   "end": 0.918
+  },
+  {
+   "text": "do",
+   "start": 0.965,
+   "end": 1.023
+  },
+  {
+   "text": "my",
+   "start": 1.069,
+   "end": 1.139
+  },
+  {
+   "text": "videos",
+   "start": 1.186,
+   "end": 1.522
+  },
+  {
+   "text": "keep",
+   "start": 1.58,
+   "end": 1.731
+  },
+  {
+   "text": "flopping?",
+   "start": 1.778,
+   "end": 2.347
+  },
+  {
+   "text": "You're",
+   "start": 2.783,
+   "end": 2.968
+  },
+  {
+   "text": "guessing.",
+   "start": 3.003,
+   "end": 3.561
+  },
+  {
+   "text": "Let's",
+   "start": 3.874,
+   "end": 4.129
+  },
+  {
+   "text": "stop.",
+   "start": 4.164,
+   "end": 4.687
+  },
+  {
+   "text": "Where",
+   "start": 5.147,
+   "end": 5.356
+  },
+  {
+   "text": "do",
+   "start": 5.391,
+   "end": 5.449
+  },
+  {
+   "text": "we",
+   "start": 5.484,
+   "end": 5.553
+  },
+  {
+   "text": "start?",
+   "start": 5.6,
+   "end": 6.041
+  },
+  {
+   "text": "One.",
+   "start": 6.362,
+   "end": 6.791
+  },
+  {
+   "text": "I",
+   "start": 6.989,
+   "end": 7.047
+  },
+  {
+   "text": "study",
+   "start": 7.163,
+   "end": 7.395
+  },
+  {
+   "text": "what's",
+   "start": 7.43,
+   "end": 7.604
+  },
+  {
+   "text": "working",
+   "start": 7.639,
+   "end": 7.917
+  },
+  {
+   "text": "in",
+   "start": 7.964,
+   "end": 8.01
+  },
+  {
+   "text": "your",
+   "start": 8.057,
+   "end": 8.161
+  },
+  {
+   "text": "niche.",
+   "start": 8.208,
+   "end": 8.66
+  },
+  {
+   "text": "Patterns,",
+   "start": 8.893,
+   "end": 9.496
+  },
+  {
+   "text": "never",
+   "start": 9.636,
+   "end": 9.879
+  },
+  {
+   "text": "copying.",
+   "start": 9.949,
+   "end": 10.541
+  },
+  {
+   "text": "Two.",
+   "start": 11.108,
+   "end": 11.549
+  },
+  {
+   "text": "I",
+   "start": 11.688,
+   "end": 11.746
+  },
+  {
+   "text": "write",
+   "start": 11.839,
+   "end": 12.048
+  },
+  {
+   "text": "it",
+   "start": 12.071,
+   "end": 12.129
+  },
+  {
+   "text": "in",
+   "start": 12.164,
+   "end": 12.222
+  },
+  {
+   "text": "your",
+   "start": 12.269,
+   "end": 12.373
+  },
+  {
+   "text": "voice,",
+   "start": 12.431,
+   "end": 12.78
+  },
+  {
+   "text": "with",
+   "start": 12.803,
+   "end": 12.942
+  },
+  {
+   "text": "three",
+   "start": 12.989,
+   "end": 13.256
+  },
+  {
+   "text": "hooks",
+   "start": 13.302,
+   "end": 13.546
+  },
+  {
+   "text": "to",
+   "start": 13.581,
+   "end": 13.639
+  },
+  {
+   "text": "pick",
+   "start": 13.685,
+   "end": 13.859
+  },
+  {
+   "text": "from.",
+   "start": 13.906,
+   "end": 14.335
+  },
+  {
+   "text": "And",
+   "start": 14.752,
+   "end": 14.95
+  },
+  {
+   "text": "if",
+   "start": 15.008,
+   "end": 15.066
+  },
+  {
+   "text": "it",
+   "start": 15.112,
+   "end": 15.17
+  },
+  {
+   "text": "sounds",
+   "start": 15.205,
+   "end": 15.437
+  },
+  {
+   "text": "copied?",
+   "start": 15.484,
+   "end": 16.029
+  },
+  {
+   "text": "Three.",
+   "start": 16.466,
+   "end": 16.988
+  },
+  {
+   "text": "I",
+   "start": 17.186,
+   "end": 17.244
+  },
+  {
+   "text": "check",
+   "start": 17.336,
+   "end": 17.499
+  },
+  {
+   "text": "it",
+   "start": 17.534,
+   "end": 17.58
+  },
+  {
+   "text": "against",
+   "start": 17.604,
+   "end": 17.859
+  },
+  {
+   "text": "every",
+   "start": 17.94,
+   "end": 18.23
+  },
+  {
+   "text": "video",
+   "start": 18.277,
+   "end": 18.532
+  },
+  {
+   "text": "I",
+   "start": 18.602,
+   "end": 18.625
+  },
+  {
+   "text": "studied,",
+   "start": 18.706,
+   "end": 19.148
+  },
+  {
+   "text": "then",
+   "start": 19.182,
+   "end": 19.345
+  },
+  {
+   "text": "fact-check",
+   "start": 19.426,
+   "end": 19.89
+  },
+  {
+   "text": "every",
+   "start": 19.972,
+   "end": 20.25
+  },
+  {
+   "text": "claim.",
+   "start": 20.308,
+   "end": 20.819
+  },
+  {
+   "text": "AI",
+   "start": 21.256,
+   "end": 21.5
+  },
+  {
+   "text": "video?",
+   "start": 21.546,
+   "end": 22.103
+  },
+  {
+   "text": "No.",
+   "start": 22.563,
+   "end": 22.946
+  },
+  {
+   "text": "Four.",
+   "start": 23.306,
+   "end": 23.77
+  },
+  {
+   "text": "I",
+   "start": 24.084,
+   "end": 24.142
+  },
+  {
+   "text": "write",
+   "start": 24.223,
+   "end": 24.432
+  },
+  {
+   "text": "code",
+   "start": 24.467,
+   "end": 24.676
+  },
+  {
+   "text": "that",
+   "start": 24.699,
+   "end": 24.803
+  },
+  {
+   "text": "draws",
+   "start": 24.838,
+   "end": 25.105
+  },
+  {
+   "text": "every",
+   "start": 25.175,
+   "end": 25.465
+  },
+  {
+   "text": "frame.",
+   "start": 25.535,
+   "end": 25.941
+  },
+  {
+   "text": "But",
+   "start": 26.291,
+   "end": 26.442
+  },
+  {
+   "text": "I",
+   "start": 26.5,
+   "end": 26.616
+  },
+  {
+   "text": "no",
+   "start": 26.756,
+   "end": 26.918
+  },
+  {
+   "text": "sabi",
+   "start": 26.988,
+   "end": 27.243
+  },
+  {
+   "text": "code",
+   "start": 27.278,
+   "end": 27.545
+  },
+  {
+   "text": "o.",
+   "start": 27.591,
+   "end": 27.94
+  },
+  {
+   "text": "You",
+   "start": 28.377,
+   "end": 28.493
+  },
+  {
+   "text": "don't",
+   "start": 28.539,
+   "end": 28.702
+  },
+  {
+   "text": "need",
+   "start": 28.748,
+   "end": 28.945
+  },
+  {
+   "text": "to.",
+   "start": 28.992,
+   "end": 29.329
+  },
+  {
+   "text": "Nothing",
+   "start": 29.596,
+   "end": 29.944
+  },
+  {
+   "text": "posts",
+   "start": 30.014,
+   "end": 30.315
+  },
+  {
+   "text": "without",
+   "start": 30.339,
+   "end": 30.606
+  },
+  {
+   "text": "your",
+   "start": 30.64,
+   "end": 30.757
+  },
+  {
+   "text": "yes.",
+   "start": 30.815,
+   "end": 31.291
+  },
+  {
+   "text": "You",
+   "start": 31.751,
+   "end": 31.867
+  },
+  {
+   "text": "made",
+   "start": 31.914,
+   "end": 32.076
+  },
+  {
+   "text": "this",
+   "start": 32.1,
+   "end": 32.216
+  },
+  {
+   "text": "video?",
+   "start": 32.274,
+   "end": 32.796
+  },
+  {
+   "text": "Every",
+   "start": 33.256,
+   "end": 33.546
+  },
+  {
+   "text": "frame.",
+   "start": 33.615,
+   "end": 34.057
+  },
+  {
+   "text": "Want",
+   "start": 34.517,
+   "end": 34.726
+  },
+  {
+   "text": "this",
+   "start": 34.749,
+   "end": 34.865
+  },
+  {
+   "text": "set",
+   "start": 34.9,
+   "end": 35.039
+  },
+  {
+   "text": "up",
+   "start": 35.074,
+   "end": 35.155
+  },
+  {
+   "text": "for",
+   "start": 35.202,
+   "end": 35.295
+  },
+  {
+   "text": "you?",
+   "start": 35.353,
+   "end": 35.666
+  },
+  {
+   "text": "Link",
+   "start": 36.444,
+   "end": 36.641
+  },
+  {
+   "text": "in",
+   "start": 36.688,
+   "end": 36.746
+  },
+  {
+   "text": "my",
+   "start": 36.792,
+   "end": 36.862
+  },
+  {
+   "text": "bio.",
+   "start": 36.92,
+   "end": 37.419
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0,
+   "end": 6.31,
+   "mode": "aroll",
+   "sfx": "riser",
+   "header": "Why Your Videos Flop"
+  },
+  {
+   "start": 6.31,
+   "end": 11.06,
+   "mode": "stage",
+   "number": 1,
+   "header": "Study What Works",
+   "sfx": "whoosh",
+   "cards": [
+    {
+     "type": "text",
+     "title": "Top videos in your niche",
+     "body": "Learn the patterns. Never copy the words."
+    }
+   ]
+  },
+  {
+   "start": 11.06,
+   "end": 14.7,
+   "mode": "stage",
+   "number": 2,
+   "header": "Write In Your Voice",
+   "sfx": "pop",
+   "cards": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "icon": "\ud83c\udfa3",
+       "label": "3 hooks to pick from"
+      },
+      {
+       "icon": "\u23f1",
+       "label": "Under 40 seconds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 14.7,
+   "end": 16.42,
+   "mode": "aroll",
+   "sfx": "hit"
+  },
+  {
+   "start": 16.42,
+   "end": 21.21,
+   "mode": "stage",
+   "number": 3,
+   "header": "Check Everything",
+   "sfx": "pop",
+   "cards": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "icon": "\u2713",
+       "label": "Copy check"
+      },
+      {
+       "icon": "\u2713",
+       "label": "Fact check"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 21.21,
+   "end": 22.51,
+   "mode": "aroll",
+   "sfx": "hit"
+  },
+  {
+   "start": 22.51,
+   "end": 26.24,
+   "mode": "stage",
+   "number": 4,
+   "header": "Code, Not AI Video",
+   "sfx": "click",
+   "cards": [
+    {
+     "type": "text",
+     "title": "Every frame drawn by code",
+     "body": "In your red and white."
+    }
+   ]
+  },
+  {
+   "start": 26.24,
+   "end": 28.33,
+   "mode": "aroll",
+   "punchIn": true,
+   "sfx": "hit"
+  },
+  {
+   "start": 28.33,
+   "end": 31.7,
+   "mode": "stage",
+   "header": "You Just Approve",
+   "sfx": "pop",
+   "cards": [
+    {
+     "type": "list",
+     "items": [
+      {
+       "icon": "\ud83d\udc4d",
+       "label": "Nothing posts without your yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "start": 31.7,
+   "end": 33.21,
+   "mode": "aroll"
+  },
+  {
+   "start": 33.21,
+   "end": 34.47,
+   "mode": "aroll",
+   "punchIn": true,
+   "sfx": "hit"
+  },
+  {
+   "start": 34.47,
+   "end": 39.1,
+   "mode": "stage",
+   "sfx": "ding",
+   "cards": [
+    {
+     "type": "cta",
+     "text": "Link in bio \ud83d\udc46",
+     "sub": "Want this set up for you?"
+    }
+   ]
+  }
+ ]
+}
