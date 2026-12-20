@@ -2,9 +2,9 @@
   "title": "The Divorce Lawyer Who Fears Divorce",
   "scene": "office",
   "sign": "DIVORCE LAW",
-  "voice": "none",
+  "voice": "files",
   "end_shot": "wide",
-  "tail": 1.4,
+  "tail": 1.2,
   "cast": {
     "wife": {
       "outfit": "casual", "shirt": "#d94f8a", "pants": "#2f4f8f",
@@ -12,7 +12,7 @@
     },
     "lawyer": {
       "outfit": "suit",
-      "voice": { "free": "en-US-GuyNeural", "rate": "+12%", "pitch": "+8Hz", "elevenlabs": "JBFqnCBsd6RMkjVDRZzb", "openrouter": "george" }
+      "voice": { "free": "en-US-GuyNeural", "rate": "+12%", "pitch": "+8Hz", "elevenlabs": "JBFqnCBsd6RMkjVDRZzb", "openrouter": "george", "speed": 1.08 }
     }
   },
   "lines": [
