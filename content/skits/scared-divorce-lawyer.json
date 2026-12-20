@@ -1,0 +1,29 @@
+{
+  "title": "The Divorce Lawyer Who Fears Divorce",
+  "scene": "office",
+  "sign": "DIVORCE LAW",
+  "voice": "none",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "cast": {
+    "wife": {
+      "outfit": "casual", "shirt": "#d94f8a", "pants": "#2f4f8f",
+      "voice": { "free": "en-US-JennyNeural", "rate": "+6%", "elevenlabs": "EXAVITQu4vr4xnSDxMaL", "openrouter": "sarah" }
+    },
+    "lawyer": {
+      "outfit": "suit",
+      "voice": { "free": "en-US-GuyNeural", "rate": "+12%", "pitch": "+8Hz", "elevenlabs": "JBFqnCBsd6RMkjVDRZzb", "openrouter": "george" }
+    }
+  },
+  "lines": [
+    { "who": "wife", "say": "Honey, we need to *talk.*", "face": "normal", "pose": "idle", "shot": "wide", "sfx": "ding",
+      "react": { "lawyer": { "face": "shock", "pose": "up", "mark": "sweat" } } },
+    { "who": "lawyer", "say": "It's *March!* Divorce filings peak in March!", "face": "scared", "pose": "up", "shot": "close", "shake": true, "mark": "!" },
+    { "who": "wife", "say": "It's about the *dishes.*", "face": "think", "pose": "shrug", "shot": "medium", "mark": "?" },
+    { "who": "lawyer", "say": "Up to *half* of marriages end!", "face": "scared", "pose": "point", "shot": "close", "mark": "sweat",
+      "react": { "wife": { "face": "angry", "pose": "hips" } } },
+    { "who": "wife", "say": "Relax. You're a divorce *lawyer.*", "face": "smug", "pose": "hips", "shot": "medium", "pause": 0.45 },
+    { "who": "lawyer", "say": "Exactly. I know what I *charge.*", "face": "scared", "pose": "facepalm", "shot": "close", "shake": true, "flash": true, "sfx": "boing", "after_sfx": "drum",
+      "react": { "wife": { "face": "shock", "mark": "!" } } }
+  ]
+}
