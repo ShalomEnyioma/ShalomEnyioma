@@ -98,6 +98,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("workdir")
     ap.add_argument("--cut", default="", help="word ids to remove (wrong takes, editor instructions)")
+    ap.add_argument("--keep-time", default="", help="rec-time ranges whose wordless bursts are always kept (a word ending edl.py dropped, e.g. 42.3-42.5)")
     ap.add_argument("--cut-time", default="", help="rec-time ranges to remove, e.g. 82.9-86.6,90-91.2")
     ap.add_argument("--say", action="append", default=[], help="ID=TEXT caption fix; ID= hides the word")
     ap.add_argument("--bridge", type=float, default=0.2)   # 27 Nov: keep tiny in-sentence gaps (<0.2 s), cutting them was choppy
@@ -188,6 +189,11 @@ def main():
                         kept.add(k); anchor[k] = anchor[j]; seg_words[(sg[0], sg[1])] = []; grown = True
                         break
         if not grown: break
+    for r in filter(None, a.keep_time.split(",")):
+        k0, k1 = map(float, r.split("-"))
+        for k, sg in enumerate(segs):
+            if k not in kept and sg[0] < k1 and sg[1] > k0:
+                kept.add(k); seg_words[(sg[0], sg[1])] = []; print(f"kept burst {sg[0]:.2f}-{sg[1]:.2f} (--keep-time)")
     for k, sg in enumerate(segs):
         if k not in kept:
             print(f"dropped wordless burst {sg[0]:.2f}-{sg[1]:.2f} (peak {env[int(sg[0] * 100):int(sg[1] * 100)].max():.0f} dB): check it is not a word")
@@ -230,7 +236,8 @@ def main():
             continue
         s, e, ws = o
         near = [q for q in pieces_me if q is not o and (abs(q[0] - e) < 0.25 or abs(s - q[1]) < 0.25)]
-        if e - s < 0.35 and not near:   # isolated tiny piece: keep it only if, heard alone, it is a real word
+        forced = any(s < float(r.split("-")[1]) and e > float(r.split("-")[0]) for r in filter(None, a.keep_time.split(",")))
+        if e - s < 0.35 and not near and not forced:   # isolated tiny piece: keep it only if, heard alone, it is a real word
             alone = [w["w"].lower().strip(".,!?'\" ") for w in transcribe(rec, me, s, e)]
             if not [x for x in alone if x not in FILLERS]:
                 print(f"dropped filler/noise piece {s:.2f}-{e:.2f}: {alone}"); continue
