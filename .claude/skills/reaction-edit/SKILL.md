@@ -186,8 +186,10 @@ Read the analyze.py transcript top to bottom like an editor:
 
 ### Deliver
 
-- Send the MP4 to the user with `SendUserFile` (display: render). Name it `<original name> - EDITED.mp4`.
-- Drive connector uploads are capped at 10 MB, so a finished video usually can't go back to Drive from here. Say so; don't re-encode it to a lower quality just to fit unless the user asks.
+- **Always deliver WebM** (creator's rule, 23 Dec 2026). Convert the finished MP4 (VP9 + Opus, same quality look):
+  `ffmpeg -i "<name> - EDITED.mp4" -c:v libvpx-vp9 -crf 32 -b:v 0 -deadline good -cpu-used 4 -row-mt 1 -tile-columns 2 -pix_fmt yuv420p -c:a libopus -b:a 128k "<name> - EDITED.webm"`
+  Send the `.webm` with `SendUserFile` (display: render). Name it `<original name> - EDITED.webm`.
+- **Upload the WebMs to her Drive**: an `EDITED (WebM)` folder inside the Drive folder the raws came from (Composio Drive account the raws were downloaded with). Large files: Blotato `create_presigned_upload_url` → `curl -T` the file to the presigned URL → in the Composio workbench download the publicUrl, `upload_local_file`, then `GOOGLEDRIVE_RESUMABLE_UPLOAD` with `folder_to_upload_to` (mimetype video/webm). Check each one is listed in the folder with the right size.
 - Record it in the sheet "Edited Videos Record" (Sheets artifact https://claude.ai/artifact/VA6ARh4Aaue4y9KHD53L5n, Claude Docs project e404c207-18f6-4252-9639-2cf8fa8e93d1, sheet "Videos"). Columns: A #, B Posted (tick box), C Title, D Status (Edited = yellow, Up next = red, Posted = green), E Mode, F Date edited, G Raw (sec), H Edited (sec), I Link you sent (the link she sent for the clip, or "Clip uploaded to Drive" / "No clip"), J TikTok description, K TikTok post. If the title already has a row (usually "Up next"), update it; otherwise write under the last record, never over another row, and give the new row the tick box and status dropdown. Never record what was cut (she asked for that column to go). Credit notes and captions to check go in the "Details" sheet only if needed.
 - Report: final length vs raw length, what was cut (listen lines, wrong takes), and any caption words you corrected.
 
