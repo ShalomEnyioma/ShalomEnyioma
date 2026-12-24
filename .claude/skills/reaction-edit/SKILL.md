@@ -186,6 +186,7 @@ Read the analyze.py transcript top to bottom like an editor:
 
 ### Deliver
 
+- **TikTok can't decode WebM** (24 Dec 2026: the app said "couldn't decode"). Always ALSO upload the H.264/AAC MP4 to an `EDITED (MP4 - for TikTok)` folder next to the WebM folder; that is the file she posts.
 - **Always deliver WebM** (creator's rule, 23 Dec 2026). Convert the finished MP4 (VP9 + Opus, same quality look):
   `ffmpeg -i "<name> - EDITED.mp4" -c:v libvpx-vp9 -crf 32 -b:v 0 -deadline good -cpu-used 4 -row-mt 1 -tile-columns 2 -pix_fmt yuv420p -c:a libopus -b:a 128k "<name> - EDITED.webm"`
   Send the `.webm` with `SendUserFile` (display: render). Name it `<original name> - EDITED.webm`.
